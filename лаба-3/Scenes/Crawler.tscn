@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://1gn6ng8besys"]
+
+[ext_resource type="Script" uid="uid://bq0qpnunu18mb" path="res://Components/HealthComponent.cs" id="1_3onbj"]
+[ext_resource type="Script" uid="uid://cmod8v8fqx40c" path="res://Scenes/Crawler.cs" id="1_yeytu"]
+[ext_resource type="Script" uid="uid://dbwadm00n5i6x" path="res://Components/VisibilityComponent.cs" id="4_f3a2y"]
+[ext_resource type="Script" uid="uid://70gy1y6geshg" path="res://Components/DamagingComponent.cs" id="5_7725j"]
+[ext_resource type="Script" uid="uid://ce4ytone6mxjy" path="res://Components/MoveComponent.cs" id="5_doymm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fqxyq"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w1h7m"]
+top_radius = 0.25
+bottom_radius = 0.75
+height = 1.027832
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1aj3"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.43529412, 0.27058825, 0.20392157, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xyfrd"]
+radius = 12.025879
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hf7dp"]
+height = 1.7587891
+radius = 0.7763672
+
+[node name="Crawler" type="CharacterBody3D" unique_id=1203903485 groups=["Enemy"]]
+collision_layer = 2
+script = ExtResource("1_yeytu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1261117757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9077091, 0)
+shape = SubResource("CapsuleShape3D_fqxyq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1193808642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48608398, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_w1h7m")
+surface_material_override/0 = SubResource("StandardMaterial3D_a1aj3")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1181735428]
+script = ExtResource("1_3onbj")
+metadata/_custom_type_script = "uid://bq0qpnunu18mb"
+
+[node name="VisibilityComponent" type="Area3D" parent="." unique_id=1394887185 node_paths=PackedStringArray("shootComponent", "moveComponent")]
+collision_layer = 2
+script = ExtResource("4_f3a2y")
+shootComponent = NodePath("")
+moveComponent = NodePath("../MoveComponent")
+metadata/_custom_type_script = "uid://dbwadm00n5i6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent" unique_id=1807574983]
+shape = SubResource("CylinderShape3D_xyfrd")
+
+[node name="MoveComponent" type="Node" parent="." unique_id=1903342541]
+script = ExtResource("5_doymm")
+speed = 5.0
+StopRadius = 1.0
+metadata/_custom_type_script = "uid://ce4ytone6mxjy"
+
+[node name="DamagingComponent" type="Area3D" parent="." unique_id=1079305796]
+script = ExtResource("5_7725j")
+Damage = 10000.0
+DestroyOnHit = false
+ApplyOnEnter = false
+metadata/_custom_type_script = "uid://70gy1y6geshg"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagingComponent" unique_id=1172392176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9008789, 0)
+shape = SubResource("CylinderShape3D_hf7dp")
+
+[node name="attackTimer" type="Timer" parent="." unique_id=1671690730]
+wait_time = 0.5
+autostart = true
+
+[connection signal="body_entered" from="DamagingComponent" to="DamagingComponent" method="_on_body_entered"]
+[connection signal="timeout" from="attackTimer" to="." method="_on_attack_timer_timeout"]

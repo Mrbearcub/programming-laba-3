@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://i12w62hb5spm"]
+
+[ext_resource type="Script" uid="uid://c1i5ci243o8ig" path="res://Scenes/GameOver.cs" id="1_m5628"]
+
+[node name="GameOver" type="Control" unique_id=1022656967]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m5628")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=785302336]
+layout_mode = 0
+offset_right = 1155.0
+offset_bottom = 649.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=478255678]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=249672589]
+layout_mode = 2
+text = "Game over"
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1835101850]
+layout_mode = 2
+text = "Restart"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

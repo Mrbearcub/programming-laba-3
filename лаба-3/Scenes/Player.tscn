@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://btmkdqwl6k45l"]
+
+[ext_resource type="Script" uid="uid://ccoiskke756al" path="res://Scenes/PlayerController.cs" id="1_rpqav"]
+[ext_resource type="Script" uid="uid://bdiudsi3u7u3m" path="res://Components/TowerPlacementComponent.cs" id="2_kyqiw"]
+[ext_resource type="PackedScene" uid="uid://bt0qkc5xrnmum" path="res://Scenes/Tower.tscn" id="3_5ixxa"]
+[ext_resource type="PackedScene" uid="uid://th2mh8tk484c" path="res://Scenes/FreezeTower.tscn" id="4_nn08x"]
+[ext_resource type="PackedScene" uid="uid://bmcfsoa8f0xoj" path="res://Scenes/ExplotionTower.tscn" id="5_52ee3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fqxyq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1h7m"]
+albedo_color = Color(0, 0.46460205, 0.818532, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hf7dp"]
+material = SubResource("StandardMaterial3D_w1h7m")
+
+[node name="Player" type="CharacterBody3D" unique_id=1269520853]
+script = ExtResource("1_rpqav")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1829309251]
+shape = SubResource("CapsuleShape3D_fqxyq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=778750776]
+mesh = SubResource("CylinderMesh_hf7dp")
+
+[node name="Head" type="Node3D" parent="." unique_id=1577150105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6998457, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=454826868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28437865, 0.014489755)
+
+[node name="TowerPlacementComponent" type="Node3D" parent="." unique_id=703177390]
+script = ExtResource("2_kyqiw")
+TowerScenes = [ExtResource("3_5ixxa"), ExtResource("5_52ee3"), ExtResource("4_nn08x")]
+metadata/_custom_type_script = "uid://bdiudsi3u7u3m"

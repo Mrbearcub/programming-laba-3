@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://b7adpjgr50xjq"]
+
+[ext_resource type="Script" uid="uid://tqwcpio7q433" path="res://Scenes/Bullet.cs" id="1_vlxeq"]
+[ext_resource type="Script" uid="uid://70gy1y6geshg" path="res://Components/DamagingComponent.cs" id="2_14k46"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fqxyq"]
+size = Vector3(0.22686768, 0.23217773, 1.4434814)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hf7dp"]
+radius = 0.091796875
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1h7m"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 6.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w1h7m"]
+size = Vector3(0.18328857, 0.1765747, 1.4760132)
+
+[node name="Bullet" type="Area3D" unique_id=1403964335]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_vlxeq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=810398948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010284424, -0.0025634766, -0.0053100586)
+shape = SubResource("BoxShape3D_fqxyq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=946085887]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_hf7dp")
+surface_material_override/0 = SubResource("StandardMaterial3D_w1h7m")
+
+[node name="DamagingComponent" type="Area3D" parent="." unique_id=438567322]
+collision_mask = 2
+script = ExtResource("2_14k46")
+metadata/_custom_type_script = "uid://70gy1y6geshg"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagingComponent" unique_id=1549682581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012512207, -0.008331299, -0.0018005371)
+shape = SubResource("BoxShape3D_w1h7m")
+
+[connection signal="body_entered" from="." to="DamagingComponent" method="_on_body_entered"]

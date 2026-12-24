@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c53fuvd5g5ofu"]
+
+[ext_resource type="Script" uid="uid://tqwcpio7q433" path="res://Scenes/Bullet.cs" id="1_oeru8"]
+[ext_resource type="Script" uid="uid://dubmrsh4gbihe" path="res://Components/ExplosionComponent.cs" id="2_oeru8"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fqxyq"]
+radius = 0.5203437
+
+[sub_resource type="SphereMesh" id="SphereMesh_utc7c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1h7m"]
+emission_enabled = true
+emission = Color(1, 0.27058825, 0, 1)
+emission_energy_multiplier = 6.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hf7dp"]
+radius = 0.42682013
+
+[node name="Bullet" type="Area3D" unique_id=1403964335]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_oeru8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1854330627]
+shape = SubResource("SphereShape3D_fqxyq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=946085887]
+mesh = SubResource("SphereMesh_utc7c")
+surface_material_override/0 = SubResource("StandardMaterial3D_w1h7m")
+
+[node name="ExplotionComponent" type="Area3D" parent="." unique_id=238526021]
+script = ExtResource("2_oeru8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExplotionComponent" unique_id=1375664764]
+shape = SubResource("SphereShape3D_hf7dp")
+
+[connection signal="body_entered" from="." to="ExplotionComponent" method="_on_body_entered"]

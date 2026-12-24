@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://jjnb7uuw0aut"]
+
+[ext_resource type="PackedScene" uid="uid://bt0qkc5xrnmum" path="res://Scenes/Tower.tscn" id="1_h1wj7"]
+[ext_resource type="PackedScene" uid="uid://ddq8eb21q15b" path="res://Scenes/CommonEnemy.tscn" id="2_0tirt"]
+[ext_resource type="PackedScene" uid="uid://btmkdqwl6k45l" path="res://Scenes/Player.tscn" id="4_buqqs"]
+[ext_resource type="PackedScene" uid="uid://dc2fjtd031b6y" path="res://Scenes/Core.tscn" id="5_fs7ap"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hf7dp"]
+size = Vector3(1.9818268, 0.01953125, 1.9820862)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hf7dp"]
+
+[node name="Field" type="Node3D" unique_id=1785572124]
+
+[node name="Floor" type="Node3D" parent="." unique_id=1288698818 groups=["BuildGround"]]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=7600162 groups=["BuildGround"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=302321019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0055770874, -0.0048828125, -1.5258789e-05)
+shape = SubResource("BoxShape3D_hf7dp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/StaticBody3D" unique_id=646686643]
+mesh = SubResource("PlaneMesh_hf7dp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=791386491]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20.227997, 0)
+light_specular = 0.0
+
+[node name="Tower" parent="." unique_id=1203903485 instance=ExtResource("1_h1wj7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2182693, 1.0048828, 0.7467251)
+
+[node name="Player" parent="." unique_id=1269520853 instance=ExtResource("4_buqqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 6)
+
+[node name="Core2" parent="." unique_id=625379236 instance=ExtResource("5_fs7ap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011579037, 0.11137962, 0.016280413)
+
+[node name="Enemy2" parent="." unique_id=1758808430 instance=ExtResource("2_0tirt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.940071, 1.0048828, 7.4999113)
