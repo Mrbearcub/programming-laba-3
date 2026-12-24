@@ -158,37 +158,97 @@ HealthComponent в _Ready устанавливает CurrentHealth равным 
 - Попадания уменьшают здоровье, а объекты с исчерпанным здоровьем удаляются.
 - При отсутствии целей стрельба прекращается.
 
-## 4. UML-диаграмма последовательности
+# UML-диаграмма классов
 
 ```mermaid
-sequenceDiagram
-    participant V as VisibilityComponent
-    participant M as MoveComponent
-    participant S as ShootComponent
-    participant T as Timer
-    participant B as Bullet
-    participant H as HealthComponent
-    participant P as Родитель цели
-    Note over V: BodyEntered: проверка группы и здоровья
-    V->>V: Выбор ближайшей цели
-    V->>S: SetTarget(target)
-    opt Есть MoveComponent
-        V->>M: SetTarget(target)
-        M->>M: Move(parentNode) в физическом кадре
-    end
-    S->>S: LookAt(target.GlobalPosition)
-    S->>T: Start() при остановленном таймере
-    T-->>S: Timeout
-    S->>S: TryShoot() / SpawnBullet()
-    S->>B: Создание, SetSpeed(), SetDamage()
-    B->>B: Перемещение в физическом кадре
-    Note over B: Сигнал body_entered
-    opt CharacterBody3D с HealthComponent
-        B->>H: TakeDamage(Damage)
-        H->>H: CurrentHealth -= damage
-        opt CurrentHealth <= 0
-            H->>P: QueueFree()
-        end
-    end
-    B->>B: QueueFree()
+classDiagram
+    direction TB
+
+    class Node
+    class Node3D
+    class CollisionObject3D
+    class Area3D
+    class PhysicsBody3D
+    class CharacterBody3D
+    class Timer
+
+    class HealthComponent {
+        -Node3D parentNode
+        #float MaxHealth
+        #float CurrentHealth
+        +_Ready() void
+        +TakeDamage(float damage) void
+        -Die() void
+    }
+
+    class MoveComponent {
+        #CharacterBody3D parentNode
+        #Node3D Target
+        #float speed
+        #float StopRadius
+        +_Ready() void
+        +SetTarget(Node3D target) void
+        +_PhysicsProcess(double delta) void
+        -Move(CharacterBody3D p) void
+    }
+
+    class ShootComponent {
+        -PackedScene BulletScene
+        -float BulletSpeed
+        -float BulletDamage
+        -float FireRate
+        -Node3D Target
+        -Timer shootTimer
+        +_Ready() void
+        +SetTarget(Node3D target) void
+        +_Process(double delta) void
+        -TryShoot() void
+        -SpawnBullet() void
+        -TurnOnCannon() void
+        -TurnOffCannon() void
+    }
+
+    class VisibilityComponent {
+        -Node3D parentNode
+        -Node3D Target
+        +ShootComponent shootComponent
+        +MoveComponent moveComponent
+        -Array~Node3D~ detectedBodies
+        +_Ready() void
+        +_Process(double delta) void
+        -OnBodyEntered(Node3D body) void
+        -OnBodyExited(Node3D body) void
+    }
+
+    class Bullet {
+        -float Speed
+        -float Damage
+        +SetSpeed(float s) void
+        +SetDamage(float d) void
+        +_PhysicsProcess(double delta) void
+        +OnBulletBodyEntered(Node3D body) void
+    }
+
+    Node <|-- Node3D
+    Node <|-- Timer
+    Node3D <|-- CollisionObject3D
+    CollisionObject3D <|-- Area3D
+    CollisionObject3D <|-- PhysicsBody3D
+    PhysicsBody3D <|-- CharacterBody3D
+
+    Node <|-- HealthComponent
+    Node <|-- MoveComponent
+    Node3D <|-- ShootComponent
+    Area3D <|-- VisibilityComponent
+    Area3D <|-- Bullet
+
+    VisibilityComponent --> "0..1" ShootComponent : SetTarget
+    VisibilityComponent --> "0..1" MoveComponent : SetTarget
+    VisibilityComponent ..> HealthComponent : проверяет наличие
+    ShootComponent *-- "1" Timer : таймер стрельбы
+    ShootComponent ..> Bullet : создаёт
+    Bullet ..> HealthComponent : TakeDamage
+    HealthComponent --> Node3D : parentNode
+    VisibilityComponent --> Node3D : parentNode и Target
+    MoveComponent --> CharacterBody3D : parentNode
 ```
